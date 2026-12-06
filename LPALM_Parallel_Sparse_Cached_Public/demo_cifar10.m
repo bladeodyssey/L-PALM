@@ -1,0 +1,16 @@
+function [report,history,D]=demo_cifar10(dataDir,numImages,workers,maxIter)
+%DEMO_CIFAR10 Run a reproducible sparse parallel L-PALM training example.
+% Default is deliberately small; specify 50000 to use all training images.
+    root=fileparts(mfilename('fullpath'));
+    if nargin<1 || isempty(dataDir),dataDir=fullfile(root,'datasets','cifar-10-batches-mat');end
+    if nargin<2 || isempty(numImages),numImages=50000;end
+    if nargin<3 || isempty(workers),workers=8;end
+    if nargin<4 || isempty(maxIter),maxIter=300;end
+    cfg=struct('dataDir',dataDir,'numImages',numImages,'workers',workers, ...
+        'workerThreads',1,'dataSeed',1,'seed',1,'preprocessing','local_cn', ...
+        'atomSize',[11 11],'M',100,'lambda',1,'maxIter',maxIter, ...
+        'logEvery',10,'chunkSize',128,'batchSize',1024, ...
+        'maxKnownGiB',8,'estimatedDensity',0.01,'clusterProfile','Processes', ...
+        'saveResults',true,'outDir',fullfile(root,'results_cifar_parallel_sparse'));
+    [report,history,D]=run_cifar_parallel_sparse(cfg);
+end

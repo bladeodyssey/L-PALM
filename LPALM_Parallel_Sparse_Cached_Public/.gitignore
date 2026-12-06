@@ -1,0 +1,30 @@
+# MATLAB temporary files
+*.asv
+*.autosave
+*.tmp
+*.bak
+
+# MATLAB cache
+slprj/
+codegen/
+
+# Large datasets
+datasets/cifar-10-batches*/
+
+# Generated results
+results/
+output/
+logs/
+checkpoints/
+*.log
+
+# Compressed files
+*.zip
+*.rar
+*.tar.gz
+
+# Windows and IDE
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
